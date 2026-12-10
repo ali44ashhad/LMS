@@ -47,6 +47,10 @@ DB_HOST=db_host
 DB_DATABASE=db_name
 DB_PASSWORD=db_password
 DB_PORT=db_port
+# Set to true for remote PostgreSQL providers that require TLS
+SSL=false
+# Optional CA certificate path if the provider uses a private CA
+# DB_SSL_CA_FILE=path_to_provider_ca.pem
 # DB Table
 DB_SCHEMA=db_schema
 
@@ -72,6 +76,11 @@ npm start
 ```
 
 The API will be available at `http://localhost:{PORT}`
+
+For remote PostgreSQL databases that require TLS, set `SSL=true`. Certificate
+verification remains enabled. If the provider uses a private CA, set
+`DB_SSL_CA_FILE` to the path of its PEM certificate. Allowlist only the
+development machine's public IP in the database provider's network settings.
 
 ## API Endpoints
 
